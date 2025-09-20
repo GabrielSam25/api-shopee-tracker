@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: package-tracker
+    env: python
+    plan: free
+    branch: main
+    buildCommand: |
+      pip install -r requirements.txt
+      playwright install chromium
+      playwright install-deps
+    startCommand: gunicorn app:app
